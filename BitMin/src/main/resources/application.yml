@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: BitMin
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://ep-wild-recipe-a1vcqyso-pooler.ap-southeast-1.aws.neon.tech:5432/neondb?sslmode=require&channel_binding=require
+    username: neondb_owner
+    password: npg_JlDd6sgvG2Vy
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      leak-detection-threshold: 2000
+      data-source-properties:
+        useServerPrepStmts: false
+        cachePrepStmts: false
+        auto-commit: true
+  mvc: 
+    view:
+      suffix: .html
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 9090
+
+mybatis:
+  type-aliases-package: kr.co.bitmin.model
+  mapper-locations: mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl 
