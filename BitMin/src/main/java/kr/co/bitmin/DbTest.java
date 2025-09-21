@@ -11,7 +11,7 @@ public class DbTest {
 
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
-
+ //1
 	@PostConstruct
 	public void testConnection() {
 	    try {
