@@ -5,7 +5,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://ep-wild-recipe-a1vcqyso-pooler.ap-southeast-1.aws.neon.tech:5432/neondb?sslmode=require&channel_binding=require
     username: neondb_owner
-    password: npg_JlDd6sgvG2Vy
+    password: npg_JlDd6sgvG2Vy # 9/21 neondb 연결 
     hikari:
       maximum-pool-size: 5
       minimum-idle: 2
