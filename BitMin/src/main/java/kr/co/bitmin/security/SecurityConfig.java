@@ -15,7 +15,7 @@ public class SecurityConfig {
 	SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService userDetailsService) throws Exception{
 		return http
 				.authorizeHttpRequests(req -> req
-						.requestMatchers("/", "/login", "/error", "/signup", "/css/**", "/js/**", "/images/**", "/resourcefile/**", "/upload/**").permitAll() //여기가 아무나 볼수있는곳
+						.requestMatchers("/", "/login", "/error", "/signup", "/css/**", "/js/**", "/images/**", "/resourcefile/**", "/upload/**", "/api/**").permitAll()
 						.anyRequest().authenticated())
 				
 				.formLogin(login -> login
