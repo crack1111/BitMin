@@ -1,59 +1,39 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>BitMin</title>
-    <style>
-        table { border-collapse: collapse; width: 50%; margin: 20px auto; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
-        th { background-color: #f2f2f2; }
-    </style>
+<title>BitMin</title>
+<style>
+* {
+	background-color: black;
+}
+h1 {
+	color: white;
+	text-align: center;
+}
+</style>
 </head>
 <body>
-    <h1 style="text-align: center;">업비트 실시간 시세판</h1>
-    <table id="priceTable">
-        <thead>
-            <tr>
-                <th>마켓</th>
-                <th>현재가 (원)</th>
-                <th>변동률</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+	<h1>BitMin</h1>
 
-    <script>
-        async function fetchPrices() {
-            try {
-                const response = await fetch('/api/prices');
-                const coins = await response.json();
-                const tbody = document.querySelector('#priceTable tbody');
-                tbody.innerHTML = '';
-
-                coins.forEach(coin => {
-                    const row = document.createElement('tr');
-
-                    const marketTd = document.createElement('td');
-                    marketTd.textContent = coin.market;
-                    row.appendChild(marketTd);
-
-                    const priceTd = document.createElement('td');
-                    priceTd.textContent = Number(coin.trade_price).toLocaleString();
-                    row.appendChild(priceTd);
-
-                    const changeTd = document.createElement('td');
-                    const changePercent = (coin.signed_change_rate * 100).toFixed(2) + '%';
-                    changeTd.textContent = changePercent;
-                    row.appendChild(changeTd);
-
-                    tbody.appendChild(row);
-                });
-            } catch (err) {
-                console.error('시세 가져오기 실패:', err);
-            }
-        }
-        fetchPrices();
-        setInterval(fetchPrices, 4000);
-    </script>
+	<div class="tradingview-widget-container">
+		<div id="tradingview_chart"></div>
+		<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+		<script type="text/javascript">
+			new TradingView.widget({
+				"width" : 980,
+				"height" : 610,
+				"symbol" : "UPBIT:BTCKRW",
+				"interval" : "5",
+				"timezone" : "Asia/Seoul",
+				"theme" : "light",
+				"style" : "1",
+				"locale" : "kr",
+				"toolbar_bg" : "#f1f3f6",
+				"enable_publishing" : false,
+				"allow_symbol_change" : true,
+				"container_id" : "tradingview_chart"
+			});
+		</script>
+	</div>
 </body>
 </html>
