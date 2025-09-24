@@ -15,7 +15,7 @@ public class SecurityConfig {
 	SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService userDetailsService) throws Exception{
 		return http
 				.authorizeHttpRequests(req -> req
-						.requestMatchers("/", "/login", "/error", "/signup", "/css/**", "/js/**", "/images/**", "/resourcefile/**", "/upload/**", "/api/**").permitAll()
+						.requestMatchers("/", "/login", "/error", "/signup", "/css/**", "/js/**", "/images/**", "/resourcefile/**", "/upload/**", "/api/**", "/coins/**").permitAll()
 						.anyRequest().authenticated())
 				
 				.formLogin(login -> login

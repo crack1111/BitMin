@@ -10,30 +10,16 @@ h1 {
 	color: white;
 	text-align: center;
 }
+a {
+	display:block;
+	text-align: center;
+	color: white;
+}
 </style>
 </head>
 <body>
 	<h1>BitMin</h1>
+	<a th:href="@{/coins}">코인 리스트</a>
 
-	<div class="tradingview-widget-container">
-		<div id="tradingview_chart"></div>
-		<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-		<script type="text/javascript">
-			new TradingView.widget({
-				"width" : 980,
-				"height" : 610,
-				"symbol" : "UPBIT:BTCKRW",
-				"interval" : "5",
-				"timezone" : "Asia/Seoul",
-				"theme" : "light",
-				"style" : "1",
-				"locale" : "kr",
-				"toolbar_bg" : "#f1f3f6",
-				"enable_publishing" : false,
-				"allow_symbol_change" : true,
-				"container_id" : "tradingview_chart"
-			});
-		</script>
-	</div>
 </body>
 </html>

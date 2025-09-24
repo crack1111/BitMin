@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>BitMin</title>
+<style>
+* {
+	background-color: black;	
+}
+h1 {
+	color: white;
+	text-align: center;
+}
+table {
+	background-color: white;
+	margin-left:auto; 
+    margin-right:auto;
+	color: white;
+}
+</style>
+</head>
+<body>
+	<h1>거래 가능 코인</h1>
+	<table border="1">
+		<thead>
+			<tr>
+				<th>마켓</th>
+				<th>한글명</th>
+				<th>영문명</th>
+				<th>상세보기</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="coin : ${coins}">
+				<td th:text="${coin.market}"></td>
+				<td th:text="${coin.korean_name}"></td>
+				<td th:text="${coin.english_name}"></td>
+				<td><a th:href="@{'/coins/' + ${coin.market}}">보기</a></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
